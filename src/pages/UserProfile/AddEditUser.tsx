@@ -578,15 +578,19 @@ const AddEditUser = () => {
                             options={rolesOptions}
                             placeholder={InputPlaceHolder("Role")}
                             handleChange={(
-                              selectedOption: SelectedOptionRole1
+                              selectedOption: SelectedOptionRole1 | null
                             ) => {
                               validation.setFieldValue(
                                 "role",
                                 selectedOption?.value || ""
                               );
-                              validation.setFieldTouched("role", true);
+                              // Do not validate here. Touch validation still sees the
+                              // previous empty role and puts "Role is required." back.
+                              validation.setFieldTouched("role", true, false);
                             }}
-                            handleBlur={validation.handleBlur}
+                            handleBlur={() =>
+                              validation.setFieldTouched("role", true, false)
+                            }
                             value={
                               dynamicFind(
                                 rolesOptions,
@@ -852,7 +856,7 @@ const AddEditUser = () => {
                                 options={hireResourceOptions}
                                 placeholder={InputPlaceHolder("Type")}
                                 handleChange={(
-                                  selectedOption: SelectedOption
+                                  selectedOption: SelectedOption | null
                                 ) => {
                                   validation.setFieldValue(
                                     "hire_resources",
@@ -860,10 +864,17 @@ const AddEditUser = () => {
                                   );
                                   validation.setFieldTouched(
                                     "hire_resources",
-                                    true
+                                    true,
+                                    false
                                   );
                                 }}
-                                handleBlur={validation.handleBlur}
+                                handleBlur={() =>
+                                  validation.setFieldTouched(
+                                    "hire_resources",
+                                    true,
+                                    false
+                                  )
+                                }
                                 value={
                                   dynamicFind(
                                     hireResourceOptions,
@@ -906,7 +917,7 @@ const AddEditUser = () => {
                                 options={companyType}
                                 placeholder={InputPlaceHolder("Type")}
                                 handleChange={(
-                                  selectedOption: SelectedOption
+                                  selectedOption: SelectedOption | null
                                 ) => {
                                   validation.setFieldValue(
                                     "company_type",
@@ -914,10 +925,17 @@ const AddEditUser = () => {
                                   );
                                   validation.setFieldTouched(
                                     "company_type",
-                                    true
+                                    true,
+                                    false
                                   );
                                 }}
-                                handleBlur={validation.handleBlur}
+                                handleBlur={() =>
+                                  validation.setFieldTouched(
+                                    "company_type",
+                                    true,
+                                    false
+                                  )
+                                }
                                 value={
                                   dynamicFind(
                                     companyType,
